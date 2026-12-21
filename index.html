@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fa">
 <title>提肛训练计时器</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18212f;background:#f5f7fa}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px}
-main{width:min(100%,430px);background:white;border:1px solid #e3e8ef;border-radius:24px;padding:24px;box-shadow:0 12px 36px #15223812}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px}
+main{width:min(100%,460px);background:#fff;border:1px solid #e3e8ef;border-radius:24px;padding:24px;box-shadow:0 12px 36px #15223812}
 h1{font-size:23px;margin:0 0 6px}p{color:#647084;line-height:1.55;margin:6px 0}
 .pill{display:inline-block;background:#eef3f8;color:#46566b;border-radius:99px;padding:6px 10px;font-size:12px;margin:12px 0}
 .phase{margin-top:22px;text-align:center;color:#647084;font-size:15px}
@@ -19,75 +19,83 @@ h1{font-size:23px;margin:0 0 6px}p{color:#647084;line-height:1.55;margin:6px 0}
 .controls{display:flex;gap:10px}.controls button{flex:1;border:0;border-radius:13px;padding:14px 10px;font-size:16px;font-weight:600}
 .primary{background:#2167cf;color:white}.secondary{background:#edf1f6;color:#243246}
 .settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 16px}
-label{font-size:13px;color:#5b6676;display:block}input{width:100%;margin-top:6px;padding:11px;border:1px solid #d9e0e9;border-radius:10px;font-size:16px;background:white;color:#18212f}
+label{font-size:13px;color:#5b6676;display:block}
+input,select{width:100%;margin-top:6px;padding:11px;border:1px solid #d9e0e9;border-radius:10px;font-size:16px;background:white;color:#18212f}
 .note{font-size:12px;margin-top:18px;border-top:1px solid #edf0f4;padding-top:14px}
-button:focus-visible,input:focus-visible{outline:3px solid #9bc2ff;outline-offset:2px}
+.status{font-size:12px;background:#f5f7fa;border-radius:10px;padding:10px;margin-top:12px;color:#586579}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9bc2ff;outline-offset:2px}
+@media(max-width:380px){main{padding:19px}.time{font-size:66px}}
 </style>
 </head>
 <body>
 <main>
-  <h1>提肛训练计时器</h1>
-  <p>跟着提示音收缩、放松，不用自己数秒。</p>
-  <span class="pill">默认：收缩 5 秒 · 放松 8 秒 · 10 轮</span>
-  <div class="phase" id="phase">准备开始</div>
-  <div class="time" id="time">5</div>
-  <div class="phase-name" id="phaseName">准备</div>
-  <div class="track"><div class="bar" id="bar"></div></div>
-  <div class="meta"><span id="round">第 0 / 10 轮</span><span id="total">约 2 分 10 秒</span></div>
-  <div class="controls">
-    <button class="primary" id="start">开始训练</button>
-    <button class="secondary" id="reset">重置</button>
-  </div>
-  <div class="settings">
-    <div><label for="hold">收缩时间（秒）</label><input id="hold" type="number" min="2" max="10" value="5"></div>
-    <div><label for="rest">放松时间（秒）</label><input id="rest" type="number" min="3" max="15" value="8"></div>
-    <div><label for="rounds">训练轮数</label><input id="rounds" type="number" min="1" max="20" value="10"></div>
-    <div><label for="volume">提示音</label><select id="volume" style="width:100%;margin-top:6px;padding:11px;border:1px solid #d9e0e9;border-radius:10px;font-size:16px"><option value="on">开启</option><option value="off">关闭</option></select></div>
-  </div>
-  <p class="note">提示：轻柔收缩肛门周围肌肉，随后完全放松。不要憋气、夹臀或用力过猛。若出现疼痛、会阴不适或排尿不适，先停止训练。</p>
+<h1>提肛训练计时器</h1>
+<p>跟随语音提示收缩、放松，不用自己数秒。</p>
+<span class="pill">默认：收缩 5 秒 · 放松 8 秒 · 10 轮</span>
+<div class="phase" id="phase">准备开始</div>
+<div class="time" id="time">5</div>
+<div class="phase-name" id="phaseName">准备</div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<div class="meta"><span id="round">第 0 / 10 轮</span><span id="total">约 2 分 10 秒</span></div>
+<div class="controls"><button class="primary" id="start">开始训练</button><button class="secondary" id="reset">重置</button></div>
+<div class="settings">
+<div><label for="hold">收缩时间（秒）</label><input id="hold" type="number" min="2" max="10" value="5"></div>
+<div><label for="rest">放松时间（秒）</label><input id="rest" type="number" min="3" max="15" value="8"></div>
+<div><label for="rounds">训练轮数</label><input id="rounds" type="number" min="1" max="20" value="10"></div>
+<div><label for="voice">语音提示</label><select id="voice"><option value="on">开启</option><option value="off">关闭</option></select></div>
+<div><label for="vibration">手机震动</label><select id="vibration"><option value="on">开启</option><option value="off">关闭</option></select></div>
+<div><label for="rate">语音速度</label><select id="rate"><option value="0.9">稍慢</option><option value="1" selected>正常</option><option value="1.15">稍快</option></select></div>
+</div>
+<div class="status" id="status">语音将在点击“开始训练”后启用。手机震动取决于浏览器支持情况。</div>
+<p class="note">提示：轻柔收缩肛门周围肌肉，随后完全放松。不要憋气、夹臀或用力过猛。若出现疼痛、会阴不适或排尿不适，先停止训练。</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let timer=null, running=false, phase='hold', remaining=5, round=0, audio=null;
-function vals(){return {hold:Math.max(2,Math.min(10,+$('hold').value||5)),rest:Math.max(3,Math.min(15,+$('rest').value||8)),rounds:Math.max(1,Math.min(20,+$('rounds').value||10))}}
-function beep(freq=660){
- if($('volume').value==='off')return;
- try{audio ||= new (window.AudioContext||window.webkitAudioContext)(); if(audio.state==='suspended')audio.resume();
- const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.13,audio.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.18);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.2);
- }catch(e){}
+let timer=null,running=false,phase='hold',remaining=5,round=0,wakeLock=null;
+function vals(){return{hold:Math.max(2,Math.min(10,+$('hold').value||5)),rest:Math.max(3,Math.min(15,+$('rest').value||8)),rounds:Math.max(1,Math.min(20,+$('rounds').value||10))};}
+function speak(message){
+ if($('voice').value==='off'||!('speechSynthesis'in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='zh-CN';u.rate=Number($('rate').value)||1;u.pitch=1;u.volume=1;speechSynthesis.speak(u);}catch(e){}
 }
+function vibrate(pattern=[100]){if($('vibration').value!=='off'&&'vibrate'in navigator){try{navigator.vibrate(pattern);}catch(e){}}}
+function cue(message,pattern){speak(message);vibrate(pattern);}
+async function keepAwake(){if('wakeLock'in navigator){try{wakeLock=await navigator.wakeLock.request('screen');}catch(e){}}}
+async function releaseAwake(){try{if(wakeLock){await wakeLock.release();wakeLock=null;}}catch(e){}}
 function render(){
  const v=vals(),duration=phase==='hold'?v.hold:v.rest;
  $('time').textContent=Math.max(0,remaining);
- $('phase').textContent=running?'跟随提示音进行':(round>=v.rounds?'训练完成':'准备开始');
+ $('phase').textContent=running?'跟随语音提示进行':(round>=v.rounds?'训练完成':'开始');
  $('phaseName').textContent=round>=v.rounds?'完成':phase==='hold'?'轻轻收缩':'完全放松';
  $('round').textContent=`第 ${Math.min(round+1,v.rounds)} / ${v.rounds} 轮`;
  $('bar').style.width=`${Math.max(0,Math.min(100,(1-remaining/duration)*100))}%`;
  $('total').textContent=`约 ${Math.ceil((v.hold+v.rest)*v.rounds/60)} 分钟`;
  $('start').textContent=running?'暂停':(round>0?'继续':'开始训练');
 }
-function stop(){clearInterval(timer);timer=null;running=false}
+function stop(){clearInterval(timer);timer=null;running=false;if('speechSynthesis'in window)speechSynthesis.cancel();releaseAwake();}
 function tick(){
  remaining--;
  if(remaining<=0){
-  if(phase==='hold'){phase='rest';remaining=vals().rest;beep(520);}
+  if(phase==='hold'){phase='rest';remaining=vals().rest;cue('放松，完全放松。',[100,70,100]);}
   else{
    round++;
-   if(round>=vals().rounds){stop();remaining=0;beep(880);render();$('phase').textContent='训练完成';$('phaseName').textContent='训练完成';return;}
-   phase='hold';remaining=vals().hold;beep(740);
+   if(round>=vals().rounds){stop();remaining=0;cue('训练完成，做得很好。',[180,100,180,100,350]);render();$('phase').textContent='训练完成';$('phaseName').textContent='训练完成';$('status').textContent='本次训练已完成。记得保持自然呼吸，不要过度用力。';return;}
+   phase='hold';remaining=vals().hold;cue('开始收缩，轻轻向内向上收紧。',[220]);
   }
  }
  render();
 }
-function start(){
- if(running){stop();render();return}
+async function start(){
+ if(running){stop();render();$('status').textContent='训练已暂停。点击继续即可。';return;}
  if(round>=vals().rounds)reset();
- if(round===0&&phase==='hold'&&remaining===vals().hold)beep(740);
- running=true;timer=setInterval(tick,1000);render();
+ running=true;await keepAwake();
+ if(phase==='hold'&&remaining===vals().hold)cue('开始训练。轻轻收缩。',[220]);
+ timer=setInterval(tick,1000);render();
+ $('status').textContent=('speechSynthesis'in window?'语音提示已启用。':'当前浏览器不支持语音合成。')+(('vibrate'in navigator)?' 设备提供震动接口。':' 当前浏览器未提供震动接口；iPhone Safari 通常不支持网页震动。');
 }
-function reset(){stop();phase='hold';remaining=vals().hold;round=0;render()}
+function reset(){stop();phase='hold';remaining=vals().hold;round=0;render();$('status').textContent='已重置。点击“开始训练”启动语音提示。';}
 $('start').addEventListener('click',start);$('reset').addEventListener('click',reset);
 ['hold','rest','rounds'].forEach(id=>$(id).addEventListener('change',reset));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&running)keepAwake();});
 render();
 </script>
 </body>
